@@ -12,8 +12,6 @@ const services = [
     { key: 'Surety Bond', title: 'Surety bond', route: '/suretybond', text: 'Assistance in applying through an accredited surety company when paying the full amount is not practical.', items: ['Case details', 'IDs of accused and guarantor', 'Photos and proof of address'] },
 ]
 
-const aboutImage = '/src/assets/notary.jpg' // hal. '/about.jpg' na nasa public folder
-
 const values = [
     ['Malinaw na requirements', 'Alam mo kung ano ang dadalhin bago ka pumunta.'],
     ['Tapat na paliwanag', 'Ang korte, surety company, at notary public pa rin ang nagdedesisyon.'],
@@ -143,7 +141,7 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                         class="border-b border-[#081c15]/15 py-7 md:border-b-0 md:py-10 md:pr-8"
                         :class="{ 'md:border-l md:pl-8': index > 0 }">
                         <span class="font-DM text-sm font-bold tracking-[0.15em] text-[#2d6a4f]">{{ step.number
-                            }}</span>
+                        }}</span>
                         <h3 class="mt-5 font-DM text-2xl font-bold text-[#0c2340]">{{ step.title }}</h3>
                         <p class="mt-3 leading-relaxed text-slate-600">{{ step.text }}</p>
                     </article>
@@ -158,11 +156,8 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
             <div :class="[wrap, block]" class="grid items-center gap-14 md:grid-cols-2 lg:gap-20">
                 <div class="relative pb-5 pl-5">
                     <div class="absolute bottom-0 left-0 h-2/3 w-2/3 bg-[#1b4332]"></div>
-                    <img v-if="aboutImage" :src="aboutImage" alt="About eBail"
+                    <img src="/src/assets/notary.jpg" alt="About eBail"
                         class="relative aspect-[4/5] w-full object-cover md:max-h-[520px]">
-                    <div v-else
-                        class="relative grid aspect-[4/5] w-full place-items-center rounded-2xl bg-[#0c2340] text-slate-300 md:max-h-[520px]">
-                        Ilagay ang image dito</div>
                 </div>
                 <div>
                     <h2 :class="h2">Piyansa at notaryo, ipinaliwanag nang simple</h2>
@@ -195,7 +190,7 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                             :aria-expanded="open === i" :aria-controls="`faq-answer-${i}`"
                             @click="open = open === i ? -1 : i">
                             <span class="font-DM text-sm font-semibold text-[#2d6a4f]">{{ String(i + 1).padStart(2, '0')
-                                }}</span>
+                            }}</span>
                             <span class="font-serif text-xl font-semibold leading-snug text-[#0c2340] md:text-2xl">{{
                                 q }}</span>
                             <span class="text-xl text-[#2d6a4f]" aria-hidden="true">{{ open === i ? '−' : '+' }}</span>
