@@ -1,51 +1,60 @@
 {
     "title": "Cash bond",
-    "subtitle": "Cash bond is bail posted as money, deposited for the temporary liberty of an accused while the case is ongoing.",
+    "subtitle": "Understand the usual cash-bail steps, what to confirm with the court, and which records to keep throughout the case.",
     "sections": [
         {
             "label": "Overview",
             "paragraphs": [
-                "A cash bond is bail posted as money, deposited for the temporary liberty of an accused while the case is ongoing.",
-                "The depositor pays the full bail amount to the office authorized to receive it."
+                "A cash bond is money deposited with the court or other authorized office as bail, subject to the conditions set by the court. It is intended to secure the accused person's appearance while the case is pending.",
+                "The court determines whether bail is available, the amount, and the conditions. The process and payment instructions can differ by case and court, so confirm the current order and the authorized receiving office before preparing payment.",
+                "A cash bond is not the same as a fine, and posting it does not end the criminal case or determine its outcome. The accused must continue to follow court instructions and attend required proceedings."
             ]
         },
         {
             "label": "Requirements",
             "paragraphs": [
-                "Prepare the court order or recommended bail amount and the case number.",
-                "Bring the valid IDs of the accused and the depositor. The court may ask for photos and other documents."
+                "Start with the latest bail order or written instructions from the court. Check the case number, court branch, accused person's name, amount, payment destination, and any additional conditions; ask the court to clarify discrepancies before paying.",
+                "Bring the identification and case documents requested by the court, along with identification for the person making the deposit if someone else is paying. Requirements can vary, so verify the list with the court clerk or authorized office first.",
+                "Use only the payment method and receiving office confirmed by the court. Ask how the deposit should be identified and what documents you will receive as proof of payment."
             ]
         },
         {
             "label": "Fees",
             "paragraphs": [
-                "The bail amount is set for your case and is separate from any service fee. [Ilagay ang service fee ninyo.]"
+                "The bail amount is set by the court for the particular case. It is separate from any assistance or processing fee that a private service provider may charge.",
+                "This guide does not publish a bail amount or service-fee schedule. Confirm the exact amount, any authorized charges, and accepted payment methods with the court and the service provider before handing over money.",
+                "Request an official receipt for every payment and keep it with the case records. Do not treat an informal acknowledgment or a quoted estimate as proof that the court has received the deposit."
             ]
         },
         {
             "label": "Terms",
             "paragraphs": [
-                "The accused must appear whenever the court requires. Failure to appear can lead to forfeiture of the bond and a warrant of arrest.",
-                "Keep the original official receipt. It is needed when asking for a refund."
+                "The accused must comply with the court's bail conditions, including appearing whenever required and following any other instructions in the order. The person who deposited the money should keep contact details current and retain the case and payment records.",
+                "Failure to appear or breach of a condition can have serious consequences, including forfeiture proceedings and other court action. If an appearance cannot be made, contact the lawyer and court promptly rather than assuming the deposit protects against consequences.",
+                "Do not assume the money will be returned automatically when the case ends. The court controls cancellation and release of the deposit, and deductions or other conditions may apply under the relevant order and rules."
             ]
         },
         {
             "label": "Timeline",
             "paragraphs": [
-                "Timing depends on court hours, the availability of the approving judge, and complete documents. [Ilagay ang estimate.]"
+                "Processing time depends on the court's schedule, completeness of the documents, payment confirmation, and any required judicial action. Release does not happen simply because a payment was made; the required court order and release procedures must also be completed.",
+                "There is no guaranteed timeline in this guide. Ask the court or your lawyer what steps remain and whether any paperwork, signatures, or additional checks are still required."
             ]
         },
         {
             "label": "Approval",
             "paragraphs": [
-                "Only the court approves bail. The accused is released after the court issues a release order."
+                "Only the court can determine bail eligibility, set or change its amount and conditions, and issue the orders needed for release. A private service can help organize information but cannot promise approval or direct the court's decision.",
+                "Before leaving the authorized payment office, confirm that the deposit has been officially recorded and ask what document proves payment. Follow the court's instructions about obtaining and presenting any release order."
             ]
         },
         {
             "label": "FAQs",
             "paragraphs": [
-                "Maibabalik ba ang cash bond? Maaari, kapag na-cancel ang bail at may utos ng korte. Puwedeng ibawas muna ang multa at gastos.",
-                "Sino ang puwedeng magdeposito? Ang akusado o ibang tao para sa kanya."
+                "Can someone else post the cash bond? A person other than the accused may be able to make the deposit, subject to the court's requirements. Confirm who may pay, what identification is needed, and whose name will appear on the receipt.",
+                "Will the cash bond be refunded? A refund is not automatic. The court must act on the bond, and the deposit may be subject to deductions or other conditions. Ask the court about the cancellation and refund process and keep the original receipt.",
+                "Does posting bail dismiss the case? No. Bail concerns release while a case is pending; it does not resolve the charge or remove the obligation to attend court.",
+                "Where should I pay? Pay only at the location and through the method stated or confirmed by the court. Verify instructions independently before transferring or handing over funds."
             ]
         }
     ]

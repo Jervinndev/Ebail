@@ -22,7 +22,7 @@ function close() {
 </script>
 
 <template>
-    <header class="sticky top-0 z-30 bg-[#faf8f4]/90 backdrop-blur-2xl text-[#1b4332]/80" @keydown.esc="close">
+    <header class="sticky top-0 z-30 bg-[#faf8f4]/90 backdrop-blur-2xl text-[#081c15]/70" @keydown.esc="close">
         <div :class="wrap"
             class="flex min-h-[70px] flex-wrap items-center justify-between gap-x-4 gap-y-2 2xl:pt-0 pt-2">
             <RouterLink to="/" class=" font-Archivo text-2xl font-semibold" @click="close">Eb<span
@@ -74,9 +74,8 @@ function close() {
                 <a href="/#contact" class="mt-2 bg-[#081c15] px-4 py-3 text-center text-[#ffff] lg:mt-0 lg:py-2"
                     @click="close">Get
                     assistance</a>
-                <a href="/#contact" class="mt-2 bg-[#ffff] px-4 py-3 text-center text-[#081c15] lg:mt-0 lg:py-2"
-                    @click="close">Sign
-                    Up</a>
+                <router-link to="/register" class="mt-2 bg-[#ffff] px-4 py-3 text-center text-[#081c15] lg:mt-0 lg:py-2"
+                    @click="close">Sign Up</router-link>
             </nav>
         </div>
     </header>

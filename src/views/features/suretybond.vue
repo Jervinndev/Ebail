@@ -7,37 +7,89 @@ const current = computed(() => data.sections[active.value])
 </script>
 
 <template>
-    <div class="bg-slate-50 font-sans leading-relaxed text-slate-800">
-        <section class="bg-[#081c15] py-16 text-center text-white lg:py-28">
-            <div class="mx-auto w-[92%] max-w-3xl">
+    <div class=" font-sans leading-relaxed text-slate-800">
+        <section class="relative isolate overflow-hidden bg-[#081c15] py-16 text-center text-white lg:py-24">
+            <div class="absolute -right-20 -top-24 -z-10 size-80 rounded-full bg-[#2d6a4f]/50 blur-3xl"></div>
+            <div class="mx-auto w-[92%] max-w-4xl">
+                <p class="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-[#b7e4c7]">eBail service guide</p>
                 <h1
-                    class="mb-6 text-balance font-DM text-4xl font-semibold leading-tight tracking-tight md:text-5xl lg:text-6xl">
+                    class="mb-5 text-balance font-DM text-4xl font-semibold leading-tight tracking-tight md:text-5xl lg:text-6xl">
                     {{ data.title }}</h1>
-                <p class="mx-auto max-w-prose text-lg text-slate-300">{{ data.subtitle }}</p>
+                <p class="mx-auto max-w-2xl text-lg leading-relaxed text-slate-300">{{ data.subtitle }}</p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
                     <a href="/#contact"
-                        class="rounded-md bg-[#fefae0] px-6 py-3.5 font-bold text-[#0c2340] hover:brightness-110">Start
+                        class="rounded-lg bg-[#fefae0] px-6 py-3.5 font-bold text-[#0c2340] transition hover:brightness-110">Start
                         a request</a>
-                    <a href="#details" class="rounded-md border border-white/40 px-6 py-3.5 font-bold hover:bg-white/10"
-                        @click="active = 1">See requirements</a>
+                    <a href="#details"
+                        class="rounded-lg border border-white/30 px-6 py-3.5 font-bold transition hover:bg-white/10"
+                        @click="active = 1">Explore the guide <span aria-hidden="true">↓</span></a>
                 </div>
             </div>
         </section>
 
         <main id="details" class="scroll-mt-24 mx-auto min-h-[70vh] w-[92%] max-w-6xl py-10 lg:py-16">
-            <div class="grid items-start gap-6 md:grid-cols-[240px_1fr]">
-                <aside class="space-y-2 rounded-lg border border-slate-200 p-4 md:sticky md:top-24">
-                    <button v-for="(s, i) in data.sections" :key="s.label" type="button"
-                        class="w-full rounded-md px-4 py-2 text-left transition"
-                        :class="active === i ? 'bg-[#e0ac47]/10 font-bold text-[#e0ac47]' : 'text-slate-900 hover:bg-slate-100'"
-                        :aria-current="active === i ? 'step' : undefined" @click="active = i">
-                        {{ s.label }}
-                    </button>
+            <div class="grid items-start gap-5 md:grid-cols-[250px_1fr] lg:gap-8">
+                <aside class=" border border-slate-200 bg-white p-3 shadow-sm md:sticky md:top-24 md:p-4">
+                    <div class="flex items-center justify-between px-2 pb-3 pt-1">
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#2d6a4f]">Your guide</p>
+                        <p class="text-xs font-semibold text-slate-500">{{ String(active + 1).padStart(2, '0') }} / {{
+                            String(data.sections.length).padStart(2, '0') }}</p>
+                    </div>
+                    <nav aria-label="Surety bond guide sections"
+                        class="flex gap-1 overflow-x-auto overflow-y-hidden md:flex-col md:gap-0 md:overflow-visible">
+                        <div v-for="(s, i) in data.sections" :key="s.label" class="relative">
+                            <button type="button"
+                                class="flex min-w-max items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition md:w-full"
+                                :class="active === i ? 'bg-[#081c15] font-bold text-white' : 'text-slate-600 hover:bg-slate-100'"
+                                :aria-current="active === i ? 'step' : undefined" @click="active = i">
+                                <span class="grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold"
+                                    :class="active === i ? 'bg-[#b7e4c7] text-[#081c15]' : i < active ? 'bg-[#e0ac47]/15 text-[#2d6a4f]' : 'bg-slate-100 text-slate-500'">
+                                    {{ String(i + 1).padStart(2, '0') }}
+                                </span>
+                                <span>{{ s.label }}</span>
+                            </button>
+                            <span v-if="i < data.sections.length - 1"
+                                class="absolute bottom-0 left-[27px] hidden h-2 w-px bg-slate-200 md:block"></span>
+                        </div>
+                    </nav>
                 </aside>
 
-                <article class="rounded-lg border border-slate-200 bg-white p-6 md:p-10">
-                    <h2 class="mb-4 font-serif text-2xl font-semibold text-[#0c2340]">{{ current.label }}</h2>
-                    <p v-for="p in current.paragraphs" :key="p" class="mb-4 max-w-prose text-slate-600">{{ p }}</p>
+                <article class="overflow-hidden  border border-slate-200 bg-white shadow-sm">
+                    <div class="h-1.5 bg-slate-100" role="progressbar" aria-label="Guide progress" :aria-valuemin="1"
+                        :aria-valuemax="data.sections.length" :aria-valuenow="active + 1">
+                        <div class="h-full bg-[#2d6a4f] transition-all duration-300"
+                            :style="{ width: `${((active + 1) / data.sections.length) * 100}%` }"></div>
+                    </div>
+                    <div class="p-6 sm:p-8 lg:p-10">
+                        <p class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#2d6a4f]">
+                            Section {{ String(active + 1).padStart(2, '0') }}
+                        </p>
+                        <h2 class="font-DM text-3xl font-bold tracking-tight text-[#0c2340] md:text-4xl">{{
+                            current.label
+                        }}</h2>
+                        <div
+                            class="mt-6 max-w-3xl space-y-5 text-base leading-7 text-slate-600 md:text-lg md:leading-8">
+                            <p v-for="p in current.paragraphs" :key="p">{{ p }}</p>
+                        </div>
+                        <aside class="mt-8 rounded-xl border border-[#2d6a4f]/15 bg-[#f4f8f5] p-5">
+                            <h3 class="font-bold text-[#0c2340]">A helpful reminder</h3>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-600">
+                                This guide is general information, not legal advice. Review the surety agreement and
+                                confirm current requirements with the company and the court.
+                            </p>
+                        </aside>
+                        <div class="mt-8 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
+                            <button type="button" :disabled="active === 0"
+                                class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-[#0c2340] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                                @click="active--">← Previous</button>
+                            <button v-if="active < data.sections.length - 1" type="button"
+                                class="rounded-lg bg-[#081c15] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1b4332]"
+                                @click="active++">Next section →</button>
+                            <a v-else href="/#contact"
+                                class="rounded-lg bg-[#081c15] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1b4332]">Start
+                                a request →</a>
+                        </div>
+                    </div>
                 </article>
             </div>
         </main>

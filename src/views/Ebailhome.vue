@@ -67,10 +67,10 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                             services</a>
                     </div>
                 </div>
-                <aside class=" border-t-8 border-[#081c15] bg-[#081c15] p-8 text-slate-800">
-                    <div class="bg-white h-150">
+                <aside class=" bg-[#081c15] 2xl:p-8 p-4 text-slate-800">
+                    <div class="bg-white 2xl:h-150 h-full">
                         <img src="/src/assets/Give Big Ideas an Organized Place to Grow with Free Project Management UI Kits.jpg"
-                            alt="" " class=" h-full w-full object-cover">
+                            alt="" " class=" h-full w-full object-fit">
                     </div>
                 </aside>
             </div>
@@ -106,19 +106,21 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                 </div>
                 <div class="grid gap-6 md:grid-cols-3">
                     <article v-for="s in services" :key="s.key"
-                        class="flex h-full flex-col justify-between bg-[#081c15] pt-6 pl-6 transition duration-300 hover:-translate-y-1">
+                        class="relative overflow-hidden rounded flex h-full flex-col justify-between bg-[#081c15] pt-6 pl-6 transition duration-300 hover:-translate-y-1">
                         <div>
                             <h3 class="font-DM text-2xl font-bold text-[#ffff]">{{ s.title }}</h3>
-                            <p class="mt-3 text-white/60 pr-4">{{ s.text }}</p>
+                            <p class="mt-3 text-white/80 pr-4">{{ s.text }}</p>
                             <button @click="pick(s.key)"
                                 class="mt-6 bg-transparent border border-white/50 text-sm p-2 px-4 font-medium text-white hover:brightness-110">See
                                 requirements</button>
                         </div>
-                        <div class="flex items-end justify-end">
-                            <div class="h-50 w-full bg-white mt-4 flex items-end justify-end">
+                        <div class="flex items-end justify-end rounded">
+                            <div class="rounded-tl h-50 w-full bg-white mt-4 flex items-end justify-end">
                                 <img src="/src/assets/Free Loan Agreement Template _ Loan Contract  _ Lawdistrict.jpg"
-                                    alt="" class="h-full w-full object-cover">
+                                    alt="" class="h-full w-full object-cover rounded">
                             </div>
+                        </div>
+                        <div class="absolute -top-25 -right-23 h-54 w-54 rounded-full bg-green-800/35 blur-[80px] ">
                         </div>
                     </article>
                 </div>

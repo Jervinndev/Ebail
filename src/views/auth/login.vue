@@ -1,39 +1,78 @@
-<!-- Design lang: wala pang authentication -->
 <template>
-  <main class="grid min-h-screen items-center bg-[#081c15] px-4 py-10 font-sans text-slate-800 sm:px-6 lg:px-8">
-    <div class="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <section class="text-white">
-        <a href="/" class="font-serif text-3xl font-semibold">eBail</a>
-        <p class="mt-10 text-sm font-bold uppercase tracking-[0.2em] text-[#e0ac47]">Welcome back</p>
-        <h1 class="mt-4 max-w-xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">
-          Your next step, made easier.
-        </h1>
-        <p class="mt-5 max-w-lg text-lg leading-relaxed text-slate-300">
-          Log in to keep track of your requests and review the requirements for your service.
-        </p>
-        <p class="mt-8 text-sm text-slate-400">Need help? <a href="/#contact"
-            class="font-semibold text-[#e0ac47] underline underline-offset-4">Contact our team</a>.</p>
+  <main class="bg-[#faf8f4] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="mx-auto grid min-h-[65vh] w-full max-w-6xl items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+      <section
+        class="relative isolate flex flex-col justify-between overflow-hidden bg-[#081c15] p-8 text-white sm:p-10 lg:p-12">
+        <div class="absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-[#2d6a4f]/60 blur-3xl"></div>
+        <div>
+          <a href="/" class="font-Archivo text-2xl font-semibold tracking-tight">
+            Eb<span class="text-[#b7e4c7]">a</span>il
+          </a>
+          <p class="mt-12 text-xs font-bold uppercase tracking-[0.22em] text-[#b7e4c7]">Welcome back</p>
+          <h1 class="mt-4 max-w-lg font-DM text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            Your next step, made clearer.
+          </h1>
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
+            Sign in to continue to your eBail account. Need to check what to prepare? Explore the service guides
+            anytime.
+          </p>
+        </div>
+
+        <div class="mt-10 rounded-2xl border border-white/15 bg-white/5 p-5">
+          <p class="text-sm font-bold text-white">Service guides</p>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Notarization, cash bond, and surety bond information—organized to help you understand the next steps.
+          </p>
+          <a href="/#services"
+            class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#b7e4c7] transition hover:text-white">
+            Browse services <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
 
-      <section class="rounded-2xl border-t-8 border-[#e0ac47] bg-white p-7 shadow-2xl sm:p-10">
-        <h2 class="font-serif text-2xl font-semibold text-[#0c2340]">Log in to your account</h2>
-        <p class="mt-1 text-slate-600">Check your requests and requirements.</p>
+      <section class="flex flex-col justify-center border border-slate-200 bg-white p-7 sm:p-10 lg:p-12">
+        <div class="mb-8">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2d6a4f]">Your eBail account</p>
+          <h2 class="mt-3 font-DM text-3xl font-bold tracking-tight text-[#0c2340]">Log in</h2>
+          <p class="mt-2 text-slate-600">Enter your account details to continue.</p>
+        </div>
 
-        <form class="mt-6 grid gap-4" @submit.prevent>
-          <label class="grid gap-1 text-sm font-semibold">Email<input type="email" autocomplete="email"
-              class="w-full rounded-md border border-slate-300 p-3 font-normal" required></label>
-          <label class="grid gap-1 text-sm font-semibold">Password<input type="password" autocomplete="current-password"
-              class="w-full rounded-md border border-slate-300 p-3 font-normal" required></label>
-          <div class="flex flex-wrap justify-between gap-3 text-sm">
-            <label class="flex items-center gap-2"><input type="checkbox"> Remember me</label>
-            <a href="/forgot-password" class="font-semibold text-amber-700">Forgot password?</a>
+        <form class="grid gap-5" @submit.prevent>
+          <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
+            Email
+            <input type="email" autocomplete="email" placeholder="you@example.com" required
+              class="w-full border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
+          </label>
+          <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
+            Password
+            <input type="password" autocomplete="current-password" placeholder="Enter your password" required
+              class="w-full border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <label class="flex items-center gap-2 text-slate-600">
+              <input type="checkbox" class="size-4 accent-[#2d6a4f]">
+              Remember me
+            </label>
+            <a href="/forgot-password" class="font-semibold text-[#2d6a4f] underline-offset-4 hover:underline">
+              Forgot password?
+            </a>
           </div>
+
           <button type="submit"
-            class="rounded-md bg-[#e0ac47] py-3.5 font-bold text-[#0c2340] hover:brightness-110">Log in</button>
+            class="mt-1 bg-[#081c15] px-5 py-3.5 font-bold text-white transition hover:bg-[#1b4332] focus:outline-none focus:ring-4 focus:ring-[#2d6a4f]/20">
+            Log in
+          </button>
         </form>
 
-        <p class="mt-6 text-center text-sm text-slate-600">Wala ka pang account? <a href="/register"
-            class="font-bold text-amber-700 underline">Register</a></p>
+        <p class="mt-7 border-t border-slate-200 pt-6 text-center text-sm text-slate-600">
+          Wala ka pang account?
+          <a href="/register" class="font-bold text-[#2d6a4f] underline-offset-4 hover:underline">Register</a>
+        </p>
+        <p class="mt-5 text-center text-sm text-slate-500">
+          Need help? <a href="/#contact" class="font-semibold text-[#2d6a4f] underline-offset-4 hover:underline">Contact
+            our team</a>.
+        </p>
       </section>
     </div>
   </main>

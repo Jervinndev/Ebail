@@ -1,52 +1,61 @@
 {
-  "title": "Surety bond",
-  "subtitle": "A surety bond is a guarantee from a bonding company that it will answer for the bail amount if the accused does not appear.",
-  "sections": [
-    {
-      "label": "Overview",
-      "paragraphs": [
-        "A surety bond is a guarantee from a bonding company that it will answer for the bail amount if the accused does not appear.",
-        "Instead of depositing the full amount, the applicant pays a premium to the company."
-      ]
-    },
-    {
-      "label": "Requirements",
-      "paragraphs": [
-        "Prepare the case details, the bail order or recommended amount, and valid IDs of the accused and guarantor.",
-        "The company may also ask for photos, proof of address, and proof of income."
-      ]
-    },
-    {
-      "label": "Fees",
-      "paragraphs": [
-        "[Ilagay ang premium rate at iba pang charges.] Premiums are generally not refundable, even if the case is dismissed."
-      ]
-    },
-    {
-      "label": "Terms",
-      "paragraphs": [
-        "The guarantor signs an agreement and may have to repay the company if the accused fails to appear.",
-        "A bond may need renewal while the case continues. Check the validity period before signing."
-      ]
-    },
-    {
-      "label": "Timeline",
-      "paragraphs": [
-        "Timing depends on the company’s review of the application and the court’s approval. [Ilagay ang estimate.]"
-      ]
-    },
-    {
-      "label": "Approval",
-      "paragraphs": [
-        "The bonding company must accept the application, then the court must approve the bond."
-      ]
-    },
-    {
-      "label": "FAQs",
-      "paragraphs": [
-        "Kailangan ba ng guarantor? Karaniwang oo. Kumpirmahin sa surety company.",
-        "Maibabalik ba ang premium? Karaniwang hindi, dahil bayad ito sa serbisyo ng pag-garantiya."
-      ]
-    }
-  ]
+    "title": "Surety bond",
+    "subtitle": "Learn how a surety application generally works, what to review before signing, and why both the surety company and court have a role.",
+    "sections": [
+        {
+            "label": "Overview",
+            "paragraphs": [
+                "A surety bond is a guarantee issued by a surety company in connection with bail. Rather than depositing the full bail amount as cash, an applicant applies to a company that may agree to guarantee the obligation, subject to its review and the court's approval.",
+                "The applicant typically pays a premium for the company's service. The premium is not the bail amount, and paying it does not itself mean the bond has been issued, accepted by the court, or that the accused has been released.",
+                "Availability, eligibility, and terms depend on the case, the surety company's underwriting, and the court's requirements. Compare the written terms with a cash-bail option and ask a lawyer if you are unsure which option applies."
+            ]
+        },
+        {
+            "label": "Requirements",
+            "paragraphs": [
+                "Have the case number, court branch, bail order or amount, and the accused person's correct identifying details ready. The surety company may ask for the latest court documents before it can assess an application.",
+                "Applicants and proposed guarantors may be asked for valid identification, contact information, proof of address or income, photographs, or other supporting records. The exact checklist depends on the company's review; confirm it directly and provide information only through a verified channel.",
+                "Ask whether collateral, a co-signer, or additional documents are required and whether originals must be presented. Do not sign blank forms or provide false or incomplete information."
+            ]
+        },
+        {
+            "label": "Fees",
+            "paragraphs": [
+                "A surety premium and any additional charges are set by the company and depend on the application and its written terms. Ask for an itemized total, payment method, due date, and an official receipt before paying.",
+                "Do not assume the premium is refundable. Refunds, cancellations, collateral, and other financial obligations are governed by the agreement and applicable rules; read the contract carefully and request an explanation of any clause you do not understand.",
+                "This guide does not publish a premium rate or guarantee a quote. Confirm the current amount directly with the surety company and compare it with the total cost and conditions of other available options."
+            ]
+        },
+        {
+            "label": "Terms",
+            "paragraphs": [
+                "The accused remains responsible for complying with the court's conditions and appearing at every required hearing. A surety bond does not remove those obligations or decide the outcome of the case.",
+                "A guarantor or indemnitor may take on contractual responsibilities if the accused fails to comply. Review who is responsible, what events trigger a claim, whether collateral is involved, and how the company's agreement handles costs or reimbursement.",
+                "Check the bond's coverage, validity, and any renewal or notice requirements in writing. If the case details or court orders change, contact the surety company and lawyer to confirm whether further steps are needed."
+            ]
+        },
+        {
+            "label": "Timeline",
+            "paragraphs": [
+                "The process may include document collection, identity and financial review, contract signing, bond issuance, court filing, and court action. Delays can occur if information is incomplete or additional review is needed.",
+                "There is no guaranteed approval or turnaround time in this guide. Ask the company which steps are outstanding, then confirm with the court whether the bond has been filed and what order or procedure is still required."
+            ]
+        },
+        {
+            "label": "Approval",
+            "paragraphs": [
+                "The surety company decides whether to accept the application under its underwriting and contract terms. The court separately determines whether the bond satisfies the requirements in the case.",
+                "Payment of a premium or completion of an application is not a guarantee of acceptance or release. Request written confirmation of the company's decision and follow the court's instructions about filing, approval, and release."
+            ]
+        },
+        {
+            "label": "FAQs",
+            "paragraphs": [
+                "Is a surety bond the same as paying the full bail amount? No. A surety company provides a guarantee under its agreement, and the applicant generally pays a premium. Contract obligations and court approval still apply.",
+                "Is a guarantor always required? Requirements vary by surety company and application. Ask the company who must sign, what responsibilities each person accepts, and whether collateral is required.",
+                "Can I get the premium back if the case is dismissed? Do not assume so. The agreement controls the premium and cancellation terms; ask for the policy in writing before signing or paying.",
+                "Does an approved surety application guarantee release? No. The court must accept the bond and complete any required release process. Confirm the status with the court rather than relying only on an application or payment receipt."
+            ]
+        }
+    ]
 }
