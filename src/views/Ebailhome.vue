@@ -1,9 +1,40 @@
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, computed } from 'vue'
+import { MoveRight, Search } from '@lucide/vue'
+import { t } from '../i18n.js'
 
 const EMAIL = 'hello@ebail.example' // palitan ng totoong email
 const open = ref(0)
 const form = reactive({ name: '', contact: '', service: 'Notary', message: '' })
+
+
+const serviceslinks = [
+    ['Notarization', '/notary'],
+    ['Cash bond', '/cashbond'],
+    ['Surety bond', '/suretybond'],
+]
+
+const query = ref('')
+const searching = ref(false)
+
+const results = computed(() =>
+    serviceslinks.filter(
+        ([name]) =>
+            name.toLowerCase().includes(query.value.trim().toLowerCase()) ||
+            t(name).toLowerCase().includes(query.value.trim().toLowerCase())
+    )
+)
+
+function close() {
+    searching.value = false
+    query.value = ''
+}
+
+function onFocusOut(event) {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+        searching.value = false
+    }
+}
 
 
 const services = [
@@ -59,10 +90,31 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                         step for notarization, cash bond, and surety bond.</p>
                     <div class="mt-8 flex flex-wrap gap-3">
                         <a href="#contact"
-                            class="inline-block bg-[#081c15] px-6 py-3.5 font-bold text-[#ffff] transition hover:brightness-110">Start
+                            class="inline-block bg-[#081c15] px-6 py-3 font-bold text-[#ffff] transition hover:brightness-110">Start
                             a request</a>
-                        <a href="#services" class="border border-white/40 px-6 py-3.5 font-bold bg-white">See
+                        <a href="#services" class="border border-white/40 px-6 py-3 font-bold bg-white">See
                             services</a>
+                    </div>
+                    <div class="relative w-full max-w-sm mt-6" @keydown.esc="close" @focusout="onFocusOut">
+                        <div
+                            class="flex items-center gap-2 rounded-full border border-white/20 bg-white px-4 py-2 focus-within:border-[#e0ac47]">
+                            <Search class="size-4 shrink-0 text-[#081c15]/70" aria-hidden="true" />
+                            <input v-model="query" type="search" :placeholder="t('Search services')"
+                                :aria-label="t('Search services')"
+                                class="w-full min-w-0 bg-transparent text-base text-[#081c15] placeholder:text-[#081c15]/70 focus:outline-none sm:text-sm"
+                                @focus="searching = true" @input="searching = true" />
+                        </div>
+
+                        <div v-show="searching" @mousedown.prevent
+                            class="absolute left-0 top-full z-20 mt-2 w-full rounded-xl border border-slate-200 bg-white py-2 text-sm text-[#0c2340]">
+                            <RouterLink v-for="[name, to] in results" :key="to" :to="to"
+                                class="block px-4 py-2.5 text-md font-bold hover:bg-slate-100" @click="close">
+                                {{ t(name) }}
+                            </RouterLink>
+                            <p v-if="!results.length" class="px-4 py-2 text-slate-500">
+                                {{ t('No services found.') }}
+                            </p>
+                        </div>
                     </div>
                 </div>
                 <aside class=" bg-[#081c15] 2xl:p-8 p-4 text-slate-800">
@@ -93,7 +145,7 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
             </div>
         </section> -->
 
-        <section id="services" :class="block" class="scroll-mt-[70px] P-2">
+        <section id="services" :class="block" class="scroll-mt-[70px] p-2">
             <div :class="wrap">
                 <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
                     <div>
@@ -109,8 +161,11 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                             <h3 class="font-DM text-2xl font-bold text-[#ffff]">{{ s.title }}</h3>
                             <p class="mt-3 text-white/80 pr-4">{{ s.text }}</p>
                             <button @click="pick(s.key)"
-                                class="mt-6 bg-transparent border border-white/50 text-sm p-2 px-4 font-medium text-white hover:brightness-110">See
-                                requirements</button>
+                                class="flex items-center gap-2 mt-6 bg-transparent border border-white/50 text-sm p-2 px-4 font-medium text-white hover:brightness-110">See
+                                requirements
+                                <MoveRight />
+                            </button>
+
                         </div>
                         <div class="flex items-end justify-end rounded">
                             <div class="rounded-tl h-50 w-full bg-white mt-4 flex items-end justify-end">
@@ -125,14 +180,14 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
             </div>
         </section>
 
-        <section id="steps" class="scroll-mt-[70px] bg-[#faf8f4] P-2">
+        <section id="steps" class="scroll-mt-[70px] bg-[#faf8f4] p-2">
             <div :class="[wrap, block]">
-                <div class="grid gap-6 border-b border-[#081c15]/15 pb-10 md:grid-cols-[1fr_0.8fr] md:items-end">
+                <div class="grid gap-6 border-b border-[#081c15]/15 pb-10 md:grid-cols-[1fr_0.8fr] md:items-start">
                     <div>
                         <p class="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-[#2d6a4f]">How it works</p>
                         <h2 :class="h2" class="max-w-2xl">Tatlong hakbang. Mas malinaw na susunod na gagawin.</h2>
                     </div>
-                    <p class="max-w-xl text-lg leading-relaxed text-slate-600">
+                    <p class="max-w-xl text-lg text-right leading-relaxed text-slate-600">
                         Magsimula sa serbisyong kailangan mo, maghanda ng mahahalagang detalye, at ipadala ang request.
                     </p>
                 </div>
@@ -141,14 +196,11 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                         class="border-b border-[#081c15]/15 py-7 md:border-b-0 md:py-10 md:pr-8"
                         :class="{ 'md:border-l md:pl-8': index > 0 }">
                         <span class="font-DM text-sm font-bold tracking-[0.15em] text-[#2d6a4f]">{{ step.number
-                        }}</span>
+                            }}</span>
                         <h3 class="mt-5 font-DM text-2xl font-bold text-[#0c2340]">{{ step.title }}</h3>
                         <p class="mt-3 leading-relaxed text-slate-600">{{ step.text }}</p>
                     </article>
                 </div>
-                <p class="mt-4 text-sm text-slate-500">
-                    Ang requirements at approval ay nakadepende pa rin sa korte, surety company, o notary public.
-                </p>
             </div>
         </section>
 
@@ -177,7 +229,7 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
             </div>
         </section>
 
-        <section id="faq" class="scroll-mt-[70px] bg-[#faf8f4] P-2">
+        <section id="faq" class="scroll-mt-[70px] bg-[#faf8f4] p-2">
             <div :class="[wrap, block]" class="grid gap-10 grid-cols-1 md:gap-16">
                 <div class="text-center">
                     <p class="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-[#2d6a4f]">Frequently asked</p>
@@ -190,7 +242,7 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                             :aria-expanded="open === i" :aria-controls="`faq-answer-${i}`"
                             @click="open = open === i ? -1 : i">
                             <span class="font-DM text-sm font-semibold text-[#2d6a4f]">{{ String(i + 1).padStart(2, '0')
-                            }}</span>
+                                }}</span>
                             <span class="font-serif text-xl font-semibold leading-snug text-[#0c2340] md:text-2xl">{{
                                 q }}</span>
                             <span class="text-xl text-[#2d6a4f]" aria-hidden="true">{{ open === i ? '−' : '+' }}</span>

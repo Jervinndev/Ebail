@@ -16,7 +16,7 @@ const current = computed(() => data.sections[active.value])
                 <h1
                     class="mb-5 text-balance font-DM text-4xl font-semibold leading-tight tracking-tight md:text-5xl lg:text-6xl">
                     {{ t(data.title) }}</h1>
-                <p class="mx-auto max-w-2xl text-lg leading-relaxed text-slate-300">{{ t(data.subtitle) }}</p>
+                <p class="mx-auto max-w-2xl text-lg leading-relaxed text-white/60">{{ t(data.subtitle) }}</p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
                     <a href="/#contact"
                         class="rounded-lg bg-[#fefae0] px-6 py-3.5 font-bold text-[#0c2340] transition hover:brightness-110">{{ t('Start a request') }}</a>
@@ -29,7 +29,7 @@ const current = computed(() => data.sections[active.value])
 
         <main id="details" class="scroll-mt-24 mx-auto min-h-[70vh] w-[92%] max-w-6xl py-10 lg:py-16">
             <div class="grid items-start gap-5 md:grid-cols-[250px_1fr] lg:gap-8">
-                <aside class=" border border-slate-200 bg-white p-3 shadow-sm md:sticky md:top-24 md:p-4">
+                <aside class=" border border-slate-200 bg-white p-3 md:sticky md:top-24 md:p-4">
                     <div class="flex items-center justify-between px-2 pb-3 pt-1">
                         <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#2d6a4f]">{{ t('Your guide') }}</p>
                         <p class="text-xs font-semibold text-slate-500">{{ String(active + 1).padStart(2, '0') }} / {{
@@ -54,7 +54,7 @@ const current = computed(() => data.sections[active.value])
                     </nav>
                 </aside>
 
-                <article class="overflow-hidden  border border-slate-200 bg-white shadow-sm">
+                <article class="overflow-hidden  border border-slate-200 bg-white">
                     <div class="h-1.5 bg-slate-100" role="progressbar" :aria-label="t('Guide progress')" :aria-valuemin="1"
                         :aria-valuemax="data.sections.length" :aria-valuenow="active + 1">
                         <div class="h-full bg-[#2d6a4f] transition-all duration-300"
