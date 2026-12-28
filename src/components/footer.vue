@@ -20,7 +20,7 @@ const business = [
 </script>
 
 <template>
-    <footer class="bg-white text-sm text-slate-600">
+    <footer class="bg-[#faf8f4] text-sm text-slate-600">
         <div class="mx-auto grid w-[92%] max-w-6xl gap-10 py-14 md:grid-cols-[1.3fr_0.7fr_1fr_1.3fr]">
             <div>
                 <strong class="font-serif text-3xl text-[#081c15]">eBail</strong>
@@ -57,7 +57,8 @@ const business = [
 
         <div class="border-t border-slate-200">
             <div class="mx-auto w-[92%] max-w-6xl space-y-2 py-6">
-                <p>{{ t('eBail is not a court. Bail approval and notarization remain subject to the court, the surety company, and a commissioned notary public.') }}</p>
+                <p>{{ t('eBail is not a court. Bail approval and notarization remain subject to the court, the surety company, and a commissioned notary public.') }}
+                </p>
                 <p>© {{ year }} eBail</p>
             </div>
         </div>

@@ -196,7 +196,7 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                         class="border-b border-[#081c15]/15 py-7 md:border-b-0 md:py-10 md:pr-8"
                         :class="{ 'md:border-l md:pl-8': index > 0 }">
                         <span class="font-DM text-sm font-bold tracking-[0.15em] text-[#2d6a4f]">{{ step.number
-                            }}</span>
+                        }}</span>
                         <h3 class="mt-5 font-DM text-2xl font-bold text-[#0c2340]">{{ step.title }}</h3>
                         <p class="mt-3 leading-relaxed text-slate-600">{{ step.text }}</p>
                     </article>
@@ -207,7 +207,7 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
         <section id="about" class="scroll-mt-[70px] overflow-hidden p-2">
             <div :class="[wrap, block]" class="grid items-center gap-14 md:grid-cols-2 lg:gap-20">
                 <div class="relative pb-5 pl-5">
-                    <div class="absolute bottom-0 left-0 h-2/3 w-2/3 bg-[#1b4332]"></div>
+                    <div class="absolute bottom-0 left-0 h-2/3 w-2/3 bg-[#081c15]"></div>
                     <img src="/src/assets/notary.jpg" alt="About eBail"
                         class="relative aspect-[4/5] w-full object-cover md:max-h-[520px]">
                 </div>
@@ -217,7 +217,7 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                         eBail para tulungan kang maghanda bago ka kumilos.</p>
                     <ul class="mt-8 space-y-5">
                         <li v-for="[title, text] in values" :key="title" class="flex gap-4">
-                            <span class="grid h-9 w-9 shrink-0 place-items-center bg-[#1b4332] font-bold text-[#b7e4c7]"
+                            <span class="grid h-9 w-9 shrink-0 place-items-center bg-[#081c15] font-bold text-[#b7e4c7]"
                                 aria-hidden="true">✓</span>
                             <div>
                                 <h3 class="font-bold text-[#0c2340]">{{ title }}</h3>
@@ -242,7 +242,7 @@ const field = 'w-full rounded-md border border-slate-300 bg-white p-3 font-norma
                             :aria-expanded="open === i" :aria-controls="`faq-answer-${i}`"
                             @click="open = open === i ? -1 : i">
                             <span class="font-DM text-sm font-semibold text-[#2d6a4f]">{{ String(i + 1).padStart(2, '0')
-                                }}</span>
+                            }}</span>
                             <span class="font-serif text-xl font-semibold leading-snug text-[#0c2340] md:text-2xl">{{
                                 q }}</span>
                             <span class="text-xl text-[#2d6a4f]" aria-hidden="true">{{ open === i ? '−' : '+' }}</span>

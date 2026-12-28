@@ -1,12 +1,79 @@
+<script setup>
+import { ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { Eye, EyeOff } from '@lucide/vue'
+import { requireSupabase } from '../../supabase/supabase.js'
+import { getSessionProfile } from '../../services/auth.js'
+
+const route = useRoute()
+const router = useRouter()
+const email = ref('')
+const password = ref('')
+const loading = ref(false)
+const errorMessage = ref('')
+const loggedIn = ref(false)
+const showPassword = ref(false)
+const rememberMe = ref(document.cookie
+  .split('; ')
+  .find((item) => item.startsWith('ibail_remember_me='))
+  ?.split('=')[1] === 'true')
+
+function setRememberMePreference() {
+  document.cookie = `ibail_remember_me=${rememberMe.value}; Max-Age=31536000; Path=/; SameSite=Lax`
+}
+
+async function login() {
+  errorMessage.value = ''
+  loading.value = true
+  try {
+    setRememberMePreference()
+    const supabase = requireSupabase()
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: email.value.trim(),
+      password: password.value
+    })
+    if (error) throw error
+
+    const authState = await getSessionProfile()
+    const profile = authState?.profile
+    if (!profile) throw new Error('Profile not found.')
+    if (profile.status !== 'active') {
+      await supabase.auth.signOut()
+      throw new Error('This account is inactive.')
+    }
+    if (profile.role === 'client') await router.replace({ name: 'client' })
+    else if (profile.role === 'staff') {
+      if (import.meta.env.VITE_DEMO_SKIP_MFA === 'true') await router.replace({ name: 'staff' })
+      else await router.replace({ name: 'mfa' })
+    }
+    else {
+      await supabase.auth.signOut()
+      throw new Error('Use the authorized administrator sign-in page.')
+    }
+    loggedIn.value = true
+  } catch (error) {
+    errorMessage.value = error.message || 'Unable to log in.'
+  } finally {
+    loading.value = false
+  }
+}
+
+async function logout() {
+  await requireSupabase().auth.signOut()
+  loggedIn.value = false
+  password.value = ''
+}
+</script>
+
 <template>
-  <main class="bg-[#faf8f4] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-    <div class="mx-auto grid min-h-[65vh] w-full max-w-6xl items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+  <main class="h-screen bg-[#eef3ef]">
+    <div class="grid h-full w-full items-stretch grid-cols-1 overflow-hidden bg-white lg:shadow-[0_24px_80px_rgba(15,23,42,.16)] 2xl:grid-cols-2">
       <section
-        class="relative isolate flex flex-col justify-between overflow-hidden bg-[#081c15] p-8 text-white sm:p-10 lg:p-12">
+        class="relative isolate flex flex-col h-full justify-between overflow-hidden bg-[#081c15] p-8 text-white sm:p-10 lg:p-12">
         <div class="absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-[#2d6a4f]/60 blur-3xl"></div>
         <div>
           <a href="/" class="font-Archivo text-2xl font-semibold tracking-tight">
-            Eb<span class="text-[#b7e4c7]">a</span>il
+            Ib<span class="text-[#b7e4c7]">a</span>il
           </a>
           <p class="mt-12 text-xs font-bold uppercase tracking-[0.22em] text-[#b7e4c7]">Welcome back</p>
           <h1 class="mt-4 max-w-lg font-DM text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
@@ -30,28 +97,38 @@
         </div>
       </section>
 
-      <section class="flex flex-col justify-center border border-slate-200 bg-white p-7 sm:p-10 lg:p-12">
+      <section class="flex flex-col justify-center bg-white p-7 sm:p-10 lg:p-14">
         <div class="mb-8">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2d6a4f]">Your eBail account</p>
           <h2 class="mt-3 font-DM text-3xl font-bold tracking-tight text-[#0c2340]">Log in</h2>
           <p class="mt-2 text-slate-600">Enter your account details to continue.</p>
         </div>
 
-        <form class="grid gap-5" @submit.prevent>
+        <p v-if="route.query.passwordReset === 'true'" role="status" class="mb-5 text-sm font-semibold text-[#2d6a4f]">
+          Your password was reset. You can log in.
+        </p>
+        <form class="grid gap-5" @submit.prevent="login">
           <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
             Email
-            <input type="email" autocomplete="email" placeholder="you@example.com" required
+            <input v-model="email" type="email" autocomplete="email" placeholder="you@example.com" required
               class="w-full border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
           </label>
           <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
             Password
-            <input type="password" autocomplete="current-password" placeholder="Enter your password" required
-              class="w-full border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
+            <div class="relative">
+              <input v-model="password" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Enter your password"
+                required
+                class="w-full border border-slate-300 bg-white px-4 py-3 pr-12 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
+              <button type="button" class="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-slate-500 hover:text-[#2d6a4f]"
+                :aria-label="showPassword ? 'Hide password' : 'Show password'" @click="showPassword = !showPassword">
+                <EyeOff v-if="showPassword" class="size-5" /><Eye v-else class="size-5" />
+              </button>
+            </div>
           </label>
 
           <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
             <label class="flex items-center gap-2 text-slate-600">
-              <input type="checkbox" class="size-4 accent-[#2d6a4f]">
+              <input v-model="rememberMe" type="checkbox" class="size-4 accent-[#2d6a4f]">
               Remember me
             </label>
             <a href="/forgot-password" class="font-semibold text-[#2d6a4f] underline-offset-4 hover:underline">
@@ -59,11 +136,15 @@
             </a>
           </div>
 
-          <button type="submit"
-            class="mt-1 bg-[#081c15] px-5 py-3.5 font-bold text-white transition hover:bg-[#1b4332] focus:outline-none focus:ring-4 focus:ring-[#2d6a4f]/20">
-            Log in
+          <p v-if="errorMessage" role="alert" class="text-sm font-semibold text-red-700">{{ errorMessage }}</p>
+          <p v-if="loggedIn" role="status" class="text-sm font-semibold text-[#2d6a4f]">Logged in successfully.</p>
+          <button :disabled="loading" type="submit"
+            class="mt-1 bg-[#081c15] px-5 py-3.5 font-bold text-white transition hover:bg-[#1b4332] focus:outline-none focus:ring-4 focus:ring-[#2d6a4f]/20 disabled:opacity-60">
+            {{ loading ? 'Logging in...' : 'Log in' }}
           </button>
         </form>
+        <button v-if="loggedIn" type="button" @click="logout"
+          class="mt-4 border border-slate-300 px-5 py-3 font-bold text-[#0c2340]">Log out</button>
 
         <p class="mt-7 border-t border-slate-200 pt-6 text-center text-sm text-slate-600">
           Wala ka pang account?
