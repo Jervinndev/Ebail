@@ -1,12 +1,68 @@
+<script setup>
+import { ref } from 'vue'
+import { Eye, EyeOff } from '@lucide/vue'
+import { requireSupabase } from '../../supabase/supabase.js'
+
+const fullName = ref('')
+const mobile = ref('')
+const email = ref('')
+const password = ref('')
+const confirmPassword = ref('')
+const accepted = ref(false)
+const loading = ref(false)
+const message = ref('')
+const errorMessage = ref('')
+const showPassword = ref(false)
+const showConfirmPassword = ref(false)
+
+async function register() {
+    errorMessage.value = ''
+    message.value = ''
+    if (password.value !== confirmPassword.value) {
+        errorMessage.value = 'Passwords do not match.'
+        return
+    }
+    if (!accepted.value) {
+        errorMessage.value = 'Please agree to the Terms of Service and Privacy Policy.'
+        return
+    }
+    loading.value = true
+    try {
+        const supabase = requireSupabase()
+        const { data, error } = await supabase.auth.signUp({
+            email: email.value.trim(),
+            password: password.value,
+            options: {
+                emailRedirectTo: `${window.location.origin}/login`,
+                data: {
+                    full_name: fullName.value.trim(),
+                    phone: mobile.value.trim()
+                }
+            }
+        })
+        if (error) throw error
+        if (data.session) {
+            message.value = 'Account created. Email verification is complete; you may log in.'
+        } else {
+            message.value = 'Account created. Check your email to verify your account before logging in.'
+        }
+    } catch (error) {
+        errorMessage.value = error.message || 'Unable to create account.'
+    } finally {
+        loading.value = false
+    }
+}
+</script>
+
 <template>
-    <main class="bg-[#faf8f4] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div class="mx-auto grid min-h-[65vh] w-full max-w-6xl items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+    <main class="bg-[#faf8f4] h-screen">
+        <div class="grid w-full h-full items-stretch 2xl:grid-cols-2 grid-cols-1">
             <section
                 class="relative isolate flex flex-col justify-between overflow-hidden bg-[#081c15] p-8 text-white sm:p-10 lg:p-12">
                 <div class="absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-[#2d6a4f]/60 blur-3xl"></div>
                 <div>
                     <a href="/" class="font-Archivo text-2xl font-semibold tracking-tight">
-                        Eb<span class="text-[#b7e4c7]">a</span>il
+                        Ib<span class="text-[#b7e4c7]">a</span>il
                     </a>
                     <p class="mt-12 text-xs font-bold uppercase tracking-[0.22em] text-[#b7e4c7]">Create an account</p>
                     <h1 class="mt-4 max-w-lg font-DM text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
@@ -38,45 +94,61 @@
                     <p class="mt-2 text-slate-600">Fill in your details to get started.</p>
                 </div>
 
-                <form class="grid gap-4" @submit.prevent>
+                <form class="grid gap-4" @submit.prevent="register">
                     <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
                         Full name
-                        <input type="text" autocomplete="name" placeholder="Your full name" required
+                        <input v-model="fullName" type="text" autocomplete="name" placeholder="Your full name" required
                             class="w-full  border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
                     </label>
                     <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
                         Mobile number
-                        <input type="tel" autocomplete="tel" placeholder="Your mobile number" required
+                        <input v-model="mobile" type="tel" autocomplete="tel" placeholder="Your mobile number" required
                             class="w-full  border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
                     </label>
                     <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
                         Email
-                        <input type="email" autocomplete="email" placeholder="you@example.com" required
+                        <input v-model="email" type="email" autocomplete="email" placeholder="you@example.com" required
                             class="w-full  border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
                     </label>
                     <div class="grid gap-4 sm:grid-cols-2">
                         <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
                             Password
-                            <input type="password" autocomplete="new-password" placeholder="Create a password" required
-                                class="w-full  border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
+                            <div class="relative">
+                                <input v-model="password" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" minlength="8"
+                                    placeholder="Create a password" required
+                                    class="w-full border border-slate-300 bg-white px-4 py-3 pr-12 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
+                                <button type="button" class="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-slate-500" :aria-label="showPassword ? 'Hide password' : 'Show password'" @click="showPassword = !showPassword">
+                                    <EyeOff v-if="showPassword" class="size-5" /><Eye v-else class="size-5" />
+                                </button>
+                            </div>
                         </label>
                         <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
                             Confirm password
-                            <input type="password" autocomplete="new-password" placeholder="Repeat password" required
-                                class="w-full  border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
+                            <div class="relative">
+                                <input v-model="confirmPassword" :type="showConfirmPassword ? 'text' : 'password'" autocomplete="new-password" minlength="8"
+                                    placeholder="Repeat password" required
+                                    class="w-full border border-slate-300 bg-white px-4 py-3 pr-12 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
+                                <button type="button" class="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-slate-500" :aria-label="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'" @click="showConfirmPassword = !showConfirmPassword">
+                                    <EyeOff v-if="showConfirmPassword" class="size-5" /><Eye v-else class="size-5" />
+                                </button>
+                            </div>
                         </label>
                     </div>
                     <label class="mt-1 flex items-start gap-3 text-sm leading-relaxed text-slate-600">
-                        <input type="checkbox" class="mt-1 size-4 shrink-0 accent-[#2d6a4f]" required>
+                        <input v-model="accepted" type="checkbox" class="mt-1 size-4 shrink-0 accent-[#2d6a4f]"
+                            required>
                         <span>I agree to the <a href="/terms"
                                 class="font-semibold text-[#2d6a4f] underline-offset-4 hover:underline">Terms of
                                 Service</a> and <a href="/privacy"
                                 class="font-semibold text-[#2d6a4f] underline-offset-4 hover:underline">Privacy
                                 Policy</a>.</span>
                     </label>
-                    <button type="submit"
-                        class="mt-2  bg-[#081c15] px-5 py-3.5 font-bold text-white transition hover:bg-[#1b4332] focus:outline-none focus:ring-4 focus:ring-[#2d6a4f]/20">
-                        Create account
+                    <p v-if="message" role="status" class="text-sm font-semibold text-[#2d6a4f]">{{ message }}</p>
+                    <p v-if="errorMessage" role="alert" class="text-sm font-semibold text-red-700">{{ errorMessage }}
+                    </p>
+                    <button :disabled="loading" type="submit"
+                        class="mt-2  bg-[#081c15] px-5 py-3.5 font-bold text-white transition hover:bg-[#1b4332] focus:outline-none focus:ring-4 focus:ring-[#2d6a4f]/20 disabled:opacity-60">
+                        {{ loading ? 'Creating account...' : 'Create account' }}
                     </button>
                 </form>
 

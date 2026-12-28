@@ -63,3 +63,44 @@ Admin/staff replies should originate from authorized server operations, verify t
 - [ ] All application email types render.
 - [ ] Failed delivery does not expose secrets/personal data.
 - [ ] Duplicate events do not duplicate email.
+
+## 8. iBail transactional Edge Function
+
+The Step 5 scaffold is at `supabase/functions/send-notification-email/index.js`, with templates in
+`supabase/functions/_shared/emailTemplates.js`. It uses Resend as the initial provider integration.
+
+Set these only in Supabase Function secrets (not frontend environment variables or Git):
+
+```text
+RESEND_API_KEY=...
+EMAIL_FROM=Verified Sender <email@your-domain>
+APP_ORIGIN=https://your-production-domain
+```
+
+Deploy with the Supabase CLI from the repository root:
+
+```text
+supabase functions deploy send-notification-email
+supabase secrets set RESEND_API_KEY=... EMAIL_FROM='...' APP_ORIGIN=...
+```
+
+`SUPABASE_URL` and Supabase keys are provided by the Supabase Function environment. The function requires an
+active authenticated Staff/Admin caller and restricts browser CORS to `APP_ORIGIN`.
+
+Supported `type` values:
+
+- `application_received`
+- `status_change`
+- `document_rejected`
+- `appointment`
+- `payment`
+- `refund_decision`
+- `inquiry_reply`
+
+Example authorized call payload:
+
+```json
+{"to":"recipient@example.com","type":"application_received","data":{"reference":"IB-1001"}}
+```
+
+Supabase Auth verification/password-reset emails remain configured through Supabase Auth SMTP/templates.
