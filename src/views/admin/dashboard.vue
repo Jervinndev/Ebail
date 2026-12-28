@@ -13,6 +13,24 @@ import { requireSupabase } from '../../supabase/supabase.js'
 const summary = ref([['Applications', '—'], ['Profiles', '—'], ['Payments', '—'], ['Inquiries', '—']])
 const demoPasswordOnly = import.meta.env.VITE_DEMO_SKIP_MFA === 'true'
 const summaryIcons = [FileText, UsersRound, CreditCard, MessageSquareText]
+const cardThemes = [
+  'bg-[#081c15] text-white',
+  'bg-[#b7e4c7] text-[#081c15]',
+  'bg-[#f4f1ea] text-[#081c15]',
+  'bg-[#e0ac47] text-[#081c15]'
+]
+const iconThemes = [
+  'bg-white/10 text-[#b7e4c7]',
+  'bg-[#081c15]/10 text-[#081c15]',
+  'bg-[#081c15]/10 text-[#081c15]',
+  'bg-white/25 text-[#081c15]'
+]
+const accentThemes = [
+  'text-[#b7e4c7]',
+  'text-[#2d6a4f]',
+  'text-[#2d6a4f]',
+  'text-[#081c15]'
+]
 onMounted(async () => {
   try {
     const supabase = requireSupabase()
@@ -39,58 +57,59 @@ onMounted(async () => {
     <header class="flex flex-wrap items-end justify-between gap-5">
       <div>
         <p class="text-sm font-semibold text-[#2d6a4f]">Administrator portal</p>
-        <h1 class="mt-1 font-DM text-3xl font-bold tracking-tight text-[#0c2340] sm:text-4xl">Admin overview</h1>
+        <h1 class="mt-1 font-DM text-3xl font-bold tracking-tight text-[#081c15] sm:text-4xl">Admin overview</h1>
         <p class="mt-2 text-base leading-7 text-slate-600">Monitor operations, collections, and recent system activity.</p>
       </div>
-      <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2 pr-4 shadow-sm">
-        <div class="relative grid size-12 place-items-center rounded-full bg-[#081c15] font-DM text-lg font-bold text-[#b7e4c7]">A<span class="absolute bottom-0 right-0 size-3 rounded-full border-2 border-white bg-emerald-500"></span></div>
+      <div class="flex items-center gap-3 bg-[#081c15] px-4 py-3 text-white">
+        <div class="relative grid size-12 place-items-center rounded-full bg-[#b7e4c7] font-DM text-lg font-bold text-[#081c15]">A</div>
         <div>
-          <p class="text-sm font-bold text-[#0c2340]">Administrator</p>
-          <p class="text-xs text-slate-500">{{ demoPasswordOnly ? 'Password-only demo' : 'MFA enabled' }}</p>
+          <p class="text-sm font-bold">Administrator</p>
+          <p class="text-xs text-white/70">{{ demoPasswordOnly ? 'Password-only demo' : 'MFA enabled' }}</p>
         </div>
       </div>
     </header>
-    <section class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Admin overview statistics">
+    <section class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4" aria-label="Admin overview statistics">
       <article v-for="(card, index) in summary" :key="card[0]"
-        class="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_12px_35px_rgba(15,23,42,.06)] transition hover:-translate-y-0.5 hover:border-[#2d6a4f]/30 hover:shadow-[0_18px_45px_rgba(15,23,42,.1)]">
+        :class="cardThemes[index]"
+        class="group relative overflow-hidden p-5 transition hover:-translate-y-1">
         <div class="flex items-start justify-between">
-          <div class="grid size-11 place-items-center rounded-xl bg-[#edf6f1] text-[#2d6a4f]">
+          <div :class="iconThemes[index]" class="grid size-11 place-items-center">
             <component :is="summaryIcons[index]" class="size-5" aria-hidden="true" />
           </div>
-          <ArrowUpRight class="size-4 text-slate-300 transition group-hover:text-[#2d6a4f]" aria-hidden="true" />
+          <ArrowUpRight :class="accentThemes[index]" class="size-4 opacity-70 transition group-hover:opacity-100" aria-hidden="true" />
         </div>
-        <p class="mt-5 text-sm font-semibold text-slate-500">{{ card[0] }}</p>
-        <p class="mt-1 font-DM text-4xl font-bold text-[#0c2340]">{{ card[1] }}</p>
-        <p class="mt-2 text-xs text-slate-400">Live overview</p>
+        <p :class="index === 0 ? 'text-white/70' : 'text-[#081c15]/70'" class="mt-5 text-sm font-semibold">{{ card[0] }}</p>
+        <p class="mt-1 font-DM text-4xl font-bold">{{ card[1] }}</p>
+        <p :class="accentThemes[index]" class="mt-2 text-xs">Live overview</p>
       </article>
     </section>
-    <section class="mt-6 grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
-      <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_12px_35px_rgba(15,23,42,.05)]">
+    <section class="mt-12 grid gap-10 lg:grid-cols-[1.35fr_0.65fr]">
+      <article>
         <div class="flex items-center justify-between">
           <div>
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2d6a4f]">System feed</p>
-            <h2 class="mt-1 font-DM text-xl font-bold text-[#0c2340]">Recent activity</h2>
+            <h2 class="mt-1 font-DM text-2xl font-bold text-[#081c15]">Recent activity</h2>
           </div>
           <Activity class="size-5 text-slate-400" aria-hidden="true" />
         </div>
-        <div class="mt-5 grid min-h-36 place-items-center rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-5 text-center">
+        <div class="mt-5 grid min-h-36 place-items-center bg-[#f4f1ea] py-8 text-center">
           <div>
             <p class="font-semibold text-slate-700">No recent activity</p>
             <p class="mt-1 text-sm text-slate-400">New system events will appear here.</p>
           </div>
         </div>
       </article>
-      <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_12px_35px_rgba(15,23,42,.05)]">
+      <article>
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2d6a4f]">Shortcuts</p>
-        <h2 class="mt-1 font-DM text-xl font-bold text-[#0c2340]">Operations</h2>
-        <div class="mt-5 grid gap-2">
-          <RouterLink to="/admin/accounts" class="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-[#0c2340] transition hover:border-[#2d6a4f]/30 hover:bg-[#f7faf8]">
+        <h2 class="mt-1 font-DM text-2xl font-bold text-[#081c15]">Operations</h2>
+        <div class="mt-5 grid">
+          <RouterLink to="/admin/accounts" class="flex items-center justify-between py-4 text-sm font-semibold text-[#081c15] transition hover:text-[#2d6a4f]">
             Manage accounts <ArrowUpRight class="size-4" aria-hidden="true" />
           </RouterLink>
-          <RouterLink to="/admin/collections" class="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-[#0c2340] transition hover:border-[#2d6a4f]/30 hover:bg-[#f7faf8]">
+          <RouterLink to="/admin/collections" class="flex items-center justify-between py-4 text-sm font-semibold text-[#081c15] transition hover:text-[#2d6a4f]">
             View collections <ArrowUpRight class="size-4" aria-hidden="true" />
           </RouterLink>
-          <RouterLink to="/admin/reports" class="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-[#0c2340] transition hover:border-[#2d6a4f]/30 hover:bg-[#f7faf8]">
+          <RouterLink to="/admin/reports" class="flex items-center justify-between py-4 text-sm font-semibold text-[#081c15] transition hover:text-[#2d6a4f]">
             Open reports <ArrowUpRight class="size-4" aria-hidden="true" />
           </RouterLink>
         </div>
