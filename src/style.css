@@ -1,5 +1,80 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Ops+One&family=Changa+One:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Isometra&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik+Distressed&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Vast+Shadow&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Inter:wght@100..900&display=swap');
 @import "tailwindcss";
+
+:root {
+  --font-heading: "DM Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-primary: #2f6450;
+  --color-primary-dark: #17362b;
+  --color-primary-soft: #eaf3ef;
+  --color-secondary: #d6a84b;
+  --color-secondary-soft: #fbf3df;
+  --color-accent: #c98a35;
+  --color-background: #f7f5ef;
+  --color-surface: #ffffff;
+  --color-text: #18241f;
+  --color-muted: #64748b;
+  --color-border: #dce4df;
+  --color-danger: #b42318;
+
+  --bg-primary: var(--color-primary);
+  --bg-primary-dark: var(--color-primary-dark);
+  --bg-primary-soft: var(--color-primary-soft);
+  --bg-secondary: var(--color-secondary);
+  --bg-app: var(--color-background);
+  --bg-surface: var(--color-surface);
+  --text-primary: var(--color-text);
+  --text-muted: var(--color-muted);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.bg-primary {
+  background-color: var(--bg-primary);
+}
+
+.bg-primary-dark {
+  background-color: var(--bg-primary-dark);
+}
+
+.bg-primary-soft {
+  background-color: var(--bg-primary-soft);
+}
+
+.bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-app {
+  background-color: var(--bg-app);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-primary-dark {
+  color: var(--color-primary-dark);
+}
+
+.text-content {
+  color: var(--text-primary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.border-primary {
+  border-color: var(--color-primary);
+}
 
 html,
 body {
@@ -7,20 +82,27 @@ body {
 }
 
 body {
-  font-family: "Inter", "DM Sans", sans-serif;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+h1,
+h2,
+h3,
+.font-DM {
+  font-family: var(--font-heading);
+}
+
 .portal-shell {
-  background:
-    linear-gradient(180deg, rgba(12,35,64,.035) 0, rgba(12,35,64,.035) 4px, transparent 4px),
-    #f3f5f3;
+  background: var(--color-background);
 }
 
 .portal-shell article {
-  border-radius: .75rem !important;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, .045) !important;
+  border-radius: 0.25rem;
+  box-shadow: none;
 }
 
 .portal-shell h1,

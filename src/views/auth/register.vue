@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Eye, EyeOff } from '@lucide/vue'
+import { Eye, EyeOff, LoaderCircle } from '@lucide/vue'
 import { requireSupabase } from '../../supabase/supabase.js'
 
 const fullName = ref('')
@@ -55,10 +55,10 @@ async function register() {
 </script>
 
 <template>
-    <main class="bg-[#faf8f4] h-screen">
-        <div class="grid w-full h-full items-stretch 2xl:grid-cols-2 grid-cols-1">
+    <main class="min-h-dvh bg-[#faf8f4]">
+        <div class="grid min-h-dvh w-full grid-cols-1 items-stretch lg:grid-cols-2">
             <section
-                class="relative isolate flex flex-col justify-between overflow-hidden bg-[#081c15] p-8 text-white sm:p-10 lg:p-12">
+                class="relative isolate hidden min-h-dvh flex-col justify-between overflow-hidden bg-[#081c15] p-8 text-white sm:p-10 lg:flex lg:p-12">
                 <div class="absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-[#2d6a4f]/60 blur-3xl"></div>
                 <div>
                     <a href="/" class="font-Archivo text-2xl font-semibold tracking-tight">
@@ -87,14 +87,15 @@ async function register() {
                 </div>
             </section>
 
-            <section class="flex flex-col justify-center border border-slate-200 bg-white p-7 sm:p-10 lg:p-12">
-                <div class="mb-7">
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2d6a4f]">Your eBail account</p>
-                    <h2 class="mt-3 font-DM text-3xl font-bold tracking-tight text-[#0c2340]">Create your account</h2>
-                    <p class="mt-2 text-slate-600">Fill in your details to get started.</p>
-                </div>
+            <section class="flex min-h-dvh flex-col justify-center border-l border-slate-200 bg-white px-5 py-8 sm:px-10 lg:px-12">
+                <div class="mx-auto w-full max-w-xl">
+                    <div class="mb-7">
+                        <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2d6a4f]">Your eBail account</p>
+                        <h2 class="mt-3 font-DM text-3xl font-bold tracking-tight text-[#0c2340]">Create your account</h2>
+                        <p class="mt-2 text-slate-600">Fill in your details to get started.</p>
+                    </div>
 
-                <form class="grid gap-4" @submit.prevent="register">
+                    <form class="grid gap-4" @submit.prevent="register">
                     <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
                         Full name
                         <input v-model="fullName" type="text" autocomplete="name" placeholder="Your full name" required
@@ -114,22 +115,30 @@ async function register() {
                         <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
                             Password
                             <div class="relative">
-                                <input v-model="password" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" minlength="8"
-                                    placeholder="Create a password" required
+                                <input v-model="password" :type="showPassword ? 'text' : 'password'"
+                                    autocomplete="new-password" minlength="8" placeholder="Create a password" required
                                     class="w-full border border-slate-300 bg-white px-4 py-3 pr-12 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
-                                <button type="button" class="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-slate-500" :aria-label="showPassword ? 'Hide password' : 'Show password'" @click="showPassword = !showPassword">
-                                    <EyeOff v-if="showPassword" class="size-5" /><Eye v-else class="size-5" />
+                                <button type="button"
+                                    class="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-slate-500"
+                                    :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                                    @click="showPassword = !showPassword">
+                                    <EyeOff v-if="showPassword" class="size-5" />
+                                    <Eye v-else class="size-5" />
                                 </button>
                             </div>
                         </label>
                         <label class="grid gap-2 text-sm font-semibold text-[#0c2340]">
                             Confirm password
                             <div class="relative">
-                                <input v-model="confirmPassword" :type="showConfirmPassword ? 'text' : 'password'" autocomplete="new-password" minlength="8"
-                                    placeholder="Repeat password" required
+                                <input v-model="confirmPassword" :type="showConfirmPassword ? 'text' : 'password'"
+                                    autocomplete="new-password" minlength="8" placeholder="Repeat password" required
                                     class="w-full border border-slate-300 bg-white px-4 py-3 pr-12 text-base font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#2d6a4f] focus:ring-4 focus:ring-[#2d6a4f]/10">
-                                <button type="button" class="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-slate-500" :aria-label="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'" @click="showConfirmPassword = !showConfirmPassword">
-                                    <EyeOff v-if="showConfirmPassword" class="size-5" /><Eye v-else class="size-5" />
+                                <button type="button"
+                                    class="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-slate-500"
+                                    :aria-label="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'"
+                                    @click="showConfirmPassword = !showConfirmPassword">
+                                    <EyeOff v-if="showConfirmPassword" class="size-5" />
+                                    <Eye v-else class="size-5" />
                                 </button>
                             </div>
                         </label>
@@ -147,15 +156,18 @@ async function register() {
                     <p v-if="errorMessage" role="alert" class="text-sm font-semibold text-red-700">{{ errorMessage }}
                     </p>
                     <button :disabled="loading" type="submit"
-                        class="mt-2  bg-[#081c15] px-5 py-3.5 font-bold text-white transition hover:bg-[#1b4332] focus:outline-none focus:ring-4 focus:ring-[#2d6a4f]/20 disabled:opacity-60">
+                        class="mt-2 inline-flex items-center justify-center gap-2 bg-[#081c15] px-5 py-3.5 font-bold text-white transition hover:bg-[#1b4332] focus:outline-none focus:ring-4 focus:ring-[#2d6a4f]/20 disabled:cursor-not-allowed disabled:opacity-60">
+                        <LoaderCircle v-if="loading" class="size-5 animate-spin" aria-hidden="true" />
                         {{ loading ? 'Creating account...' : 'Create account' }}
                     </button>
-                </form>
+                    </form>
 
-                <p class="mt-7 border-t border-slate-200 pt-6 text-center text-sm text-slate-600">
-                    May account ka na?
-                    <a href="/login" class="font-bold text-[#2d6a4f] underline-offset-4 hover:underline">Log in</a>
-                </p>
+                    <p class="mt-7 border-t border-slate-200 pt-6 text-center text-sm text-slate-600">
+                        May account ka na?
+                        <router-link to="/login" class="font-bold text-[#2d6a4f] underline-offset-4 hover:underline">Log
+                            in</router-link>
+                    </p>
+                </div>
             </section>
         </div>
     </main>

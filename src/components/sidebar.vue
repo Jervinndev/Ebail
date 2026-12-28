@@ -71,7 +71,7 @@ const title = computed(() => props.role.charAt(0).toUpperCase() + props.role.sli
 
 <template>
   <aside
-    class="sticky top-0 h-screen w-20 shrink-0 overflow-y-auto border-r border-white/10 bg-[#071711] p-3 text-white shadow-[12px_0_40px_rgba(7,23,17,.12)] md:w-[260px] md:p-5">
+    class="sticky top-0 hidden h-screen w-20 shrink-0 overflow-y-auto border-r border-white/10 bg-[#071711] p-3 text-white shadow-[12px_0_40px_rgba(7,23,17,.12)] md:block md:w-[260px] md:p-5">
     <RouterLink to="/" class="flex items-center justify-center gap-3 rounded-xl px-1 py-2 md:justify-start md:px-2"
       aria-label="eBail home">
       <img src="/src/assets/Gemini_Generated_Image_b214e70467c7814e.jpeg" alt="" class="h-11 w-11 rounded-xl object-cover ring-1 ring-white/15" />
